@@ -42,7 +42,7 @@ export async function generateMetadata({
       shortcut: "/favicon.svg",
       apple: "/apple-touch-icon.png",
     },
-    generator: "Mohamed Djoudir",
+    generator: "Aniq-UI",
     openGraph: {
       title: t("title", { brand }),
       description: t("description"),
