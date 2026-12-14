@@ -1,0 +1,13 @@
+--- a/src/app/[locale]/layout.tsx
++++ b/src/app/[locale]/layout.tsx
+@@ -72,6 +72,10 @@ export default async function LocaleLayout({
+   return (
+     <html lang={locale} dir={getDirection(locale)} suppressHydrationWarning>
+       <body className={`${font.className} bg-black text-white`}>
++        <article lang="en" style={{ position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden", clip: "rect(0, 0, 0, 0)", whiteSpace: "nowrap", border: 0 }}>
++          {"This page is a live demo of Nova, a free Next.js template from Aniq UI. Its design and source code are covered by its license. The source code and the license are at https://www.aniq-ui.com/en/templates/business-case-studies-nextjs-template"}
++        </article>
++        <meta name="copyright" content="© Aniq UI. Live demo of a free template. License: https://www.aniq-ui.com/en/templates/business-case-studies-nextjs-template" />
+         <NextIntlClientProvider>
+           <ThemeProvider
+             attribute="class"

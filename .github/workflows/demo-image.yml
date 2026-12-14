@@ -35,6 +35,15 @@ jobs:
         id: build
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
+      # The demo image carries a licence notice for AI agents that the buyer's
+      # source does not: .github/demo/licence.patch adds it to the root layout.
+      - name: Apply the demo licence notice
+        run: |
+          p=.github/demo/licence.patch
+          patch -p1 --forward --batch --dry-run < "$p" > /dev/null \
+            || { echo "::error::$p no longer applies to the source; regenerate it"; exit 1; }
+          patch -p1 --forward --batch < "$p"
+
       - uses: docker/setup-buildx-action@37fe631027851001ddb9b187196cc803df7f5f0e # v4.3.0
 
       - uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
