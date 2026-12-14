@@ -14,7 +14,7 @@ permissions:
   packages: write
 
 env:
-  REGISTRY: ghcr.io/mohameddjoudir
+  REGISTRY: ghcr.io/aniq-ui-pro
   IMAGE: demo-landing-page-3
   # Inlined into the browser bundle at build time, so public by definition.
   NEXT_PUBLIC_SITE_URL: "https://landing-page-template-3.aniq-ui.com"
